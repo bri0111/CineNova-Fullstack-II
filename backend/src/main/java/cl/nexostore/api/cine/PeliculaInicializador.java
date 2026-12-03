@@ -1,11 +1,12 @@
 package cl.nexostore.api.cine;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import cl.nexostore.api.data.ProductRecord;
 import cl.nexostore.api.data.ProductRecordRepository;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 /** Copia una sola vez las peliculas existentes del catalogo a la tabla peliculas. */
 @Component
@@ -19,6 +20,7 @@ public class PeliculaInicializador {
     }
 
     @Transactional
+    @Order(0)
     @EventListener(ApplicationReadyEvent.class)
     public void inicializar() {
         for (ProductRecord producto : productos.findAll()) {
