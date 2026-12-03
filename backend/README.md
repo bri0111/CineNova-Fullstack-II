@@ -1,4 +1,4 @@
-# NexoStore API — Spring Boot / Maven
+# CineNova API — Backend Spring Boot
 
 Requisitos: JDK 17 y Maven 3.9+.
 
