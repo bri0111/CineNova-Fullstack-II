@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 660" role="img" aria-label="Afiche original de El Jardín Invisible">
+ <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#174737"/><stop offset="1" stop-color="#56a06d"/></linearGradient><radialGradient id="orb"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff29a"/></radialGradient><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0610" stop-opacity="0"/><stop offset="1" stop-color="#07050d" stop-opacity=".75"/></linearGradient></defs>
+ <rect width="480" height="660" fill="url(#bg)"/>
+ <path d="M0 0H480V660H0Z" fill="none" stroke="#fff29a" stroke-width="14" opacity=".28"/>
+ <circle cx="240" cy="314" r="190" fill="#fff29a" opacity=".06"/>
+ <g opacity=".94"><path d="M242 494V260" stroke="#e8f9c3" stroke-width="9"/><path d="M245 370Q128 315 115 247Q216 238 245 370Z" fill="#fff29a"/><path d="M245 332Q327 218 370 225Q360 317 245 332Z" fill="#a8f0b3"/><circle cx="244" cy="213" r="45" fill="#fff29a"/><circle cx="198" cy="231" r="39" fill="#ffd19f"/><circle cx="287" cy="231" r="39" fill="#ffd19f"/><circle cx="242" cy="264" r="38" fill="#f3a4bc"/><circle cx="244" cy="231" r="21" fill="#f7e0ac"/></g>
+ <rect y="440" width="480" height="220" fill="url(#shade)"/>
+ <text x="240" y="62" text-anchor="middle" font-family="Arial,sans-serif" fill="#fff29a" font-size="20" letter-spacing="6" font-weight="bold">CINENOVA</text>
+ <text x="240" y="92" text-anchor="middle" font-family="Arial,sans-serif" fill="#f2e3d9" font-size="12" letter-spacing="3">UNA HISTORIA PARA DESCUBRIR</text>
+ <g font-family="Arial Black,Arial,sans-serif"><text x="240" y="536" text-anchor="middle" font-size="31" font-weight="800" letter-spacing="1.4" fill="#fff6ea">EL JARDÍN</text>
+<text x="240" y="570" text-anchor="middle" font-size="31" font-weight="800" letter-spacing="1.4" fill="#fff6ea">INVISIBLE</text></g>
+ <path d="M148 616H332" stroke="#fff29a" stroke-width="2"/>
+ <text x="240" y="641" text-anchor="middle" font-family="Arial,sans-serif" fill="#e2c9bd" font-size="12" letter-spacing="3">PRÓXIMAMENTE EN CARTELERA</text>
+</svg>

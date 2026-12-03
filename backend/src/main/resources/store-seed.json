@@ -1,0 +1,209 @@
+{
+  "version": 2,
+  "products": [
+    {
+      "id": "CIN001",
+      "name": "Avengers: Endgame",
+      "categoryId": "accion",
+      "price": 6990,
+      "oldPrice": 8990,
+      "stock": 78,
+      "badge": "MARVEL",
+      "art": "cine-cin001",
+      "color": "#3688ff",
+      "description": "Los Vengadores se reúnen para intentar revertir las consecuencias de la derrota frente a Thanos."
+    },
+    {
+      "id": "CIN002",
+      "name": "Avengers: Doomsday",
+      "categoryId": "accion",
+      "price": 6990,
+      "oldPrice": 0,
+      "stock": 0,
+      "badge": "PRÓXIMAMENTE",
+      "art": "cine-cin002",
+      "color": "#4f8ff7",
+      "description": "Una nueva aventura de los Vengadores. Sinopsis promocional de demostración; detalles de estreno sujetos a confirmación."
+    },
+    {
+      "id": "CIN003",
+      "name": "Spider-Man: No Way Home",
+      "categoryId": "accion",
+      "price": 6490,
+      "oldPrice": 0,
+      "stock": 65,
+      "badge": "MARVEL",
+      "art": "cine-cin003",
+      "color": "#ed4a6e",
+      "description": "Peter Parker enfrenta las consecuencias de que su identidad secreta sea revelada."
+    },
+    {
+      "id": "CIN004",
+      "name": "Avengers: Infinity War",
+      "categoryId": "accion",
+      "price": 6490,
+      "oldPrice": 0,
+      "stock": 78,
+      "badge": "MARVEL",
+      "art": "cine-cin004",
+      "color": "#785ce3",
+      "description": "Los héroes de Marvel intentan detener a Thanos mientras busca las Gemas del Infinito."
+    },
+    {
+      "id": "CIN005",
+      "name": "Suzume",
+      "categoryId": "animacion",
+      "price": 5990,
+      "oldPrice": 0,
+      "stock": 90,
+      "badge": "ANIME",
+      "art": "cine-cin005",
+      "color": "#44bfe3",
+      "description": "Suzume inicia un viaje fantástico por Japón tras descubrir una misteriosa puerta."
+    },
+    {
+      "id": "CIN006",
+      "name": "Your Name",
+      "categoryId": "animacion",
+      "price": 5990,
+      "oldPrice": 0,
+      "stock": 88,
+      "badge": "ANIME",
+      "art": "cine-cin006",
+      "color": "#84aef9",
+      "description": "Dos adolescentes viven una conexión extraordinaria a pesar de la distancia."
+    },
+    {
+      "id": "CIN007",
+      "name": "Demon Slayer: Mugen Train",
+      "categoryId": "animacion",
+      "price": 6490,
+      "oldPrice": 0,
+      "stock": 72,
+      "badge": "ANIME",
+      "art": "cine-cin007",
+      "color": "#ed6a55",
+      "description": "Tanjiro y sus compañeros investigan extrañas desapariciones a bordo de un tren."
+    },
+    {
+      "id": "CIN008",
+      "name": "El viaje de Chihiro",
+      "categoryId": "animacion",
+      "price": 5490,
+      "oldPrice": 0,
+      "stock": 85,
+      "badge": "STUDIO GHIBLI",
+      "art": "cine-cin008",
+      "color": "#65d4bb",
+      "description": "Chihiro llega a un mundo espiritual y debe encontrar una manera de ayudar a sus padres."
+    },
+    {
+      "id": "CIN009",
+      "name": "Interstellar",
+      "categoryId": "ciencia-ficcion",
+      "price": 6990,
+      "oldPrice": 0,
+      "stock": 80,
+      "badge": "IMPERDIBLE",
+      "art": "cine-cin009",
+      "color": "#70a3ee",
+      "description": "Un grupo de exploradores emprende una misión espacial en busca de un nuevo futuro para la humanidad."
+    },
+    {
+      "id": "CIN010",
+      "name": "El castillo ambulante",
+      "categoryId": "animacion",
+      "price": 5490,
+      "oldPrice": 0,
+      "stock": 88,
+      "badge": "STUDIO GHIBLI",
+      "art": "cine-cin010",
+      "color": "#7ab6e8",
+      "description": "Sophie se refugia en el misterioso castillo de un mago tras sufrir un encantamiento."
+    },
+    {
+      "id": "CIN011",
+      "name": "Jujutsu Kaisen 0",
+      "categoryId": "animacion",
+      "price": 5990,
+      "oldPrice": 0,
+      "stock": 75,
+      "badge": "ANIME",
+      "art": "cine-cin011",
+      "color": "#7382d9",
+      "description": "Yuta ingresa a una escuela de hechicería para aprender a controlar una poderosa maldición."
+    },
+    {
+      "id": "CIN012",
+      "name": "La llegada (Arrival)",
+      "categoryId": "ciencia-ficcion",
+      "price": 6490,
+      "oldPrice": 0,
+      "stock": 64,
+      "badge": "CIENCIA FICCIÓN",
+      "art": "cine-cin012",
+      "color": "#6fa9d8",
+      "description": "Una lingüista intenta comunicarse con visitantes extraterrestres que han llegado a la Tierra."
+    }
+  ],
+  "categories": [
+    {
+      "id": "accion",
+      "name": "Acción",
+      "icon": "💥",
+      "description": "Superhéroes, aventuras y grandes desafíos."
+    },
+    {
+      "id": "ciencia-ficcion",
+      "name": "Ciencia ficción",
+      "icon": "🪐",
+      "description": "Historias sobre el espacio, la ciencia y otros mundos."
+    },
+    {
+      "id": "suspenso",
+      "name": "Suspenso",
+      "icon": "🌙",
+      "description": "Misterios y tensión en pantalla grande."
+    },
+    {
+      "id": "aventura",
+      "name": "Aventura",
+      "icon": "🧭",
+      "description": "Grandes viajes y descubrimientos."
+    },
+    {
+      "id": "animacion",
+      "name": "Animación y anime",
+      "icon": "🌸",
+      "description": "Animación japonesa y mundos fantásticos."
+    }
+  ],
+  "posts": [
+    {
+      "id": "cinenova-estrenos",
+      "tag": "CARTELERA",
+      "date": "02 DIC 2026",
+      "title": "Películas para disfrutar en CineNova",
+      "excerpt": "Superhéroes, ciencia ficción y anime en nuestra cartelera académica.",
+      "body": "CineNova presenta una cartelera de demostración con películas conocidas. Los precios, la disponibilidad y las funciones son simulados."
+    },
+    {
+      "id": "experiencia-cine",
+      "tag": "EXPERIENCIAS",
+      "date": "28 NOV 2026",
+      "title": "Cómo disfrutar al máximo tu visita al cine",
+      "excerpt": "Elige tu función, revisa la disponibilidad y prepara tu experiencia.",
+      "body": "Planifica tu visita revisando las películas y sus horarios. Conserva tu entrada de demostración."
+    },
+    {
+      "id": "tras-la-pantalla",
+      "tag": "CINENOVA",
+      "date": "25 NOV 2026",
+      "title": "Historias detrás de la pantalla",
+      "excerpt": "Descubre géneros, mundos fantásticos y universos cinematográficos.",
+      "body": "Desde películas de anime hasta grandes aventuras espaciales, el cine ofrece historias para todos los gustos."
+    }
+  ],
+  "orders": [],
+  "messages": []
+}

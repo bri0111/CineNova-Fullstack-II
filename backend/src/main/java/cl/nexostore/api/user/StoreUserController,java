@@ -1,0 +1,110 @@
+
+package cl.nexostore.api.user;
+
+import java.util.List;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/usuarios")
+public class StoreUserController {
+
+    private final StoreUserService service;
+
+    public StoreUserController(StoreUserService service) {
+        this.service = service;
+    }
+
+    // DTO: respuesta sin contrasena
+    public record UsuarioResponse(
+            Long id,
+            String name,
+            String email,
+            String role,
+            boolean active
+    ) {}
+
+    // DTO: crear usuario
+    public record CrearUsuarioRequest(
+            @NotBlank String name,
+            @NotBlank @Email String email,
+            @NotBlank String password
+    ) {}
+
+    // DTO: actualizar usuario
+    public record ActualizarUsuarioRequest(
+            @NotBlank String name,
+            @NotBlank @Email String email,
+            @NotNull Boolean active
+    ) {}
+
+    private UsuarioResponse convertir(StoreUser usuario) {
+        return new UsuarioResponse(
+                usuario.getId(),
+                usuario.getName(),
+                usuario.getEmail(),
+                usuario.getRole(),
+                usuario.isActive()
+        );
+    }
+
+    // GET: listar usuarios
+    @GetMapping
+    public List<UsuarioResponse> listar() {
+        return service.listar()
+                .stream()
+                .map(this::convertir)
+                .toList();
+    }
+
+    // GET: buscar usuario por ID
+    @GetMapping("/{id}")
+    public UsuarioResponse obtener(@PathVariable Long id) {
+        return convertir(service.obtener(id));
+    }
+
+    // POST: crear usuario
+    @PostMapping
+    public ResponseEntity<UsuarioResponse> crear(
+            @Valid @RequestBody CrearUsuarioRequest datos) {
+
+        StoreUser usuario = new StoreUser();
+        usuario.setName(datos.name());
+        usuario.setEmail(datos.email());
+        usuario.setPassword(datos.password());
+
+        StoreUser creado = service.crear(usuario);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(convertir(creado));
+    }
+
+    // PUT: actualizar usuario
+    @PutMapping("/{id}")
+    public UsuarioResponse actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody ActualizarUsuarioRequest datos) {
+
+        StoreUser usuario = new StoreUser();
+        usuario.setName(datos.name());
+        usuario.setEmail(datos.email());
+        usuario.setActive(datos.active());
+
+        return convertir(service.actualizar(id, usuario));
+    }
+
+    // DELETE: eliminar usuario
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        service.eliminar(id);
+        return ResponseEntity.noContent().build();
+    }
+}

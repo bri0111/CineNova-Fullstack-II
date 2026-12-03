@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 660" role="img" aria-label="Afiche original de Cartas del Océano">
+ <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#112c44"/><stop offset="1" stop-color="#367d89"/></linearGradient><radialGradient id="orb"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f5d39c"/></radialGradient><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0610" stop-opacity="0"/><stop offset="1" stop-color="#07050d" stop-opacity=".75"/></linearGradient></defs>
+ <rect width="480" height="660" fill="url(#bg)"/>
+ <path d="M0 0H480V660H0Z" fill="none" stroke="#f5d39c" stroke-width="14" opacity=".28"/>
+ <circle cx="240" cy="314" r="190" fill="#f5d39c" opacity=".06"/>
+ <g opacity=".94"><path d="M246 226V468M234 251L112 436H234ZM258 257L363 424H258Z" fill="#f5d39c" stroke="white" stroke-width="4"/><path d="M116 469H373L337 499H161Z" fill="#1a3746"/><path d="M0 519Q80 494 150 520T300 520T480 516" stroke="white" stroke-width="6" fill="none" opacity=".65"/></g>
+ <rect y="440" width="480" height="220" fill="url(#shade)"/>
+ <text x="240" y="62" text-anchor="middle" font-family="Arial,sans-serif" fill="#f5d39c" font-size="20" letter-spacing="6" font-weight="bold">CINENOVA</text>
+ <text x="240" y="92" text-anchor="middle" font-family="Arial,sans-serif" fill="#f2e3d9" font-size="12" letter-spacing="3">UNA HISTORIA PARA DESCUBRIR</text>
+ <g font-family="Arial Black,Arial,sans-serif"><text x="240" y="536" text-anchor="middle" font-size="31" font-weight="800" letter-spacing="1.4" fill="#fff6ea">CARTAS DEL</text>
+<text x="240" y="570" text-anchor="middle" font-size="31" font-weight="800" letter-spacing="1.4" fill="#fff6ea">OCÉANO</text></g>
+ <path d="M148 616H332" stroke="#f5d39c" stroke-width="2"/>
+ <text x="240" y="641" text-anchor="middle" font-family="Arial,sans-serif" fill="#e2c9bd" font-size="12" letter-spacing="3">PRÓXIMAMENTE EN CARTELERA</text>
+</svg>

@@ -1,0 +1,30 @@
+# Dependencias y compilaciones
+node_modules/
+dist/
+build/
+target/
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+
+# Bases de datos H2
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Archivos del editor y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Registros temporales
+*.log
+logs/

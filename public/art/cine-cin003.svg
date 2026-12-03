@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 660" role="img" aria-label="Afiche original de Rumbo al Horizonte">
+ <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#223d3f"/><stop offset="1" stop-color="#ae6642"/></linearGradient><radialGradient id="orb"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe1a6"/></radialGradient><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0610" stop-opacity="0"/><stop offset="1" stop-color="#07050d" stop-opacity=".75"/></linearGradient></defs>
+ <rect width="480" height="660" fill="url(#bg)"/>
+ <path d="M0 0H480V660H0Z" fill="none" stroke="#ffe1a6" stroke-width="14" opacity=".28"/>
+ <circle cx="240" cy="314" r="190" fill="#ffe1a6" opacity=".06"/>
+ <g opacity=".94"><circle cx="359" cy="217" r="67" fill="#ffe1a6" opacity=".8"/><path d="M0 500L145 280L220 367L306 255L480 503Z" fill="#092a34" opacity=".85"/><path d="M0 522L159 349L273 483L373 366L480 520Z" fill="#0d1f2a"/><path d="M260 317L306 255L353 317L323 301L304 316L288 299Z" fill="white" opacity=".7"/></g>
+ <rect y="440" width="480" height="220" fill="url(#shade)"/>
+ <text x="240" y="62" text-anchor="middle" font-family="Arial,sans-serif" fill="#ffe1a6" font-size="20" letter-spacing="6" font-weight="bold">CINENOVA</text>
+ <text x="240" y="92" text-anchor="middle" font-family="Arial,sans-serif" fill="#f2e3d9" font-size="12" letter-spacing="3">UNA HISTORIA PARA DESCUBRIR</text>
+ <g font-family="Arial Black,Arial,sans-serif"><text x="240" y="536" text-anchor="middle" font-size="31" font-weight="800" letter-spacing="1.4" fill="#fff6ea">RUMBO AL</text>
+<text x="240" y="570" text-anchor="middle" font-size="31" font-weight="800" letter-spacing="1.4" fill="#fff6ea">HORIZONTE</text></g>
+ <path d="M148 616H332" stroke="#ffe1a6" stroke-width="2"/>
+ <text x="240" y="641" text-anchor="middle" font-family="Arial,sans-serif" fill="#e2c9bd" font-size="12" letter-spacing="3">PRÓXIMAMENTE EN CARTELERA</text>
+</svg>
