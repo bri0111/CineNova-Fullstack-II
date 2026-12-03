@@ -1,75 +1,231 @@
-# NexoStore Gaming — Full Stack
+# 🎬 CineNova — Desarrollo Fullstack II
 
-Tienda demostrativa académica. React es solo la capa de presentación; la API Spring Boot es la única autoridad para autenticación, catálogo, inventario, usuarios, órdenes y mensajes. Los datos persistentes se guardan en H2.
+**Sistema web de gestión cinematográfica y reserva de entradas**
 
-## Arquitectura
+CineNova es una aplicación fullstack desarrollada como proyecto académico para el examen de **Desarrollo Fullstack II**.
 
-- `src/`: frontend React + Vite. Mantiene estado de interfaz; el carrito se sincroniza con la API y H2. El navegador conserva solo una clave aleatoria de carrito y una copia de respaldo local del carrito; nunca guarda tokens de autenticación.
-- `backend/`: API REST Spring Boot 3, Java 17, Maven, Spring Security, JWT y Spring Data JPA.
-- `backend/data/nexostore.mv.db`: base H2 local creada al ejecutar la API.
-- `backend/src/main/resources/store-seed.json`: datos iniciales de catálogo y publicaciones.
-- `DATABASE_STORAGE_REVIEW.md`: tablas SQL y consultas para revisar productos, pedidos, líneas de compra, mensajes, usuarios y carritos.
-- `docs/`: guía de arquitectura, integración, pauta y pruebas.
+Permite explorar una cartelera de películas, consultar funciones disponibles, seleccionar butacas, realizar reservas y simular pagos. También incluye un panel administrativo para gestionar las ocho entidades principales del sistema.
 
-## Requisitos
+## Tecnologías utilizadas
 
-- JDK 17
-- Maven 3.9+
-- Node.js 20+ y npm
+### Frontend
+- React
+- JavaScript y JSX
+- Vite
+- React Router
+- Bootstrap
+- CSS personalizado
+- Lucide React
 
-## Ejecutar en Windows
+### Backend
+- Java
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- API REST
+- JWT para autenticación
+- Maven
 
-1. Abre `backend/pom.xml` como proyecto Maven en IntelliJ IDEA y selecciona JDK 17 para Project SDK, Maven importer y runner.
-2. Ejecuta `mvn spring-boot:run` desde la carpeta `backend` (o desde la ventana Maven de IntelliJ). En la configuración de ejecución de IntelliJ, usa `backend` como Working directory para que H2 se cree en `backend/data/nexostore.mv.db`.
-3. En una terminal de la raíz ejecuta `npm ci` y luego `npm run dev`.
-4. Abre `http://localhost:5173`.
+### Base de datos
+- H2 Database
+- Persistencia local mediante Spring Data JPA
 
-También puedes usar `INICIAR_NEXOSTORE.bat` si Maven y Node están disponibles en PATH.
+## Funcionalidades principales
 
-## URLs
+### 🎞️ Cartelera de películas
 
-- React: `http://localhost:5173`
-- API health: `http://localhost:8080/api/health`
-- Catálogo público: `http://localhost:8080/api/catalog`
-- Swagger: `http://localhost:8080/swagger-ui/index.html`
-- H2 Console local: `http://localhost:8080/h2-console` (acceso de desarrollo; no habilitar públicamente)
-- JDBC: `jdbc:h2:file:./data/nexostore`, usuario `sa`, contraseña vacía para desarrollo local
+- Visualización de películas y afiches.
+- Búsqueda por título.
+- Filtrado por género.
+- Ordenamiento por precio.
+- Información detallada de cada película.
+- Consulta de funciones y horarios disponibles.
 
-## Cuentas demo locales
+La cartelera incluye películas de acción, ciencia ficción y anime, como *Avengers: Endgame*, *Suzume* y *Jujutsu Kaisen 0*.
 
-- Administrador: `admin@nexostore.cl` / `Admin123!`
-- Cliente: `cliente@nexostore.cl` / `Cliente123!`
+### 🎟️ Reserva de entradas
 
-Estas credenciales son únicamente para la evaluación local. Cambia las contraseñas y la configuración de cuentas demo antes de publicar el sistema.
+- Selección de una función.
+- Visualización de la sala y las butacas.
+- Identificación de asientos disponibles y ocupados.
+- Selección interactiva de asientos.
+- Creación de reservas vinculadas al usuario.
+- Validaciones de disponibilidad en el backend.
 
-## Seguridad y flujo de datos
+### 💳 Pago simulado
 
-- Login y registro se procesan en Spring Boot; la contraseña se almacena con BCrypt.
-- JWT se entrega en cookie `NEXOSTORE_TOKEN` `HttpOnly`, `SameSite=Lax`; React no puede leer ni guardar el token.
-- `GET /api/catalog` devuelve solo productos, categorías y publicaciones.
-- `GET /api/state` y `/api/admin/**` requieren rol ADMIN y devuelven usuarios sin hashes ni contraseñas.
-- El backend calcula precios y totales de órdenes, valida stock y lo descuenta únicamente cuando la compra simulada se aprueba.
-- Usuarios, productos, categorías, publicaciones, mensajes, órdenes y líneas de pedido se guardan en tablas H2. El carrito también se persiste en `SHOPPING_CARTS` y `SHOPPING_CART_ITEMS`, usando una clave aleatoria del navegador. El backend valida stock nuevamente al comprar.
-- Los pagos son simulados; no se procesan tarjetas ni transacciones reales.
+- Selección de un método de pago de demostración.
+- Registro del pago en la base de datos.
+- Actualización del estado de la reserva.
+- Generación de un comprobante con los datos de la compra.
+- Opción de imprimir el comprobante.
 
-## Tablas de base de datos
+**CineNova no procesa pagos reales ni solicita información bancaria.**
 
-Las tablas activas son `STORE_USERS`, `PRODUCTS`, `CATEGORIES`, `POSTS`, `ORDERS`, `ORDER_ITEMS`, `CONTACT_MESSAGES`, `SHOPPING_CARTS` y `SHOPPING_CART_ITEMS`. La tabla `STORE_SNAPSHOT` se conserva como estructura legacy de migración, pero ya no recibe escrituras.
+## Panel de administración
 
-Al primer arranque de esta versión, el backend migra el contenido de la fila antigua `STORE_SNAPSHOT` a las tablas relacionales y elimina esa fila después de migrar correctamente. **Haz una copia de `backend/data/nexostore.mv.db` antes de actualizar y conserva ese archivo para que la migración pueda recuperar tus datos.** Si no hay datos anteriores, carga `store-seed.json`.
+La aplicación cuenta con un panel administrativo que permite gestionar ocho entidades mediante operaciones CRUD.
 
-## Variables de entorno
+| Entidad | Operaciones |
+|---|---|
+| Películas | Crear, listar, editar y eliminar |
+| Salas | Crear, listar, editar y eliminar |
+| Funciones | Crear, listar, editar y eliminar |
+| Asientos | Crear, listar, editar y eliminar |
+| Reservas | Crear, listar, editar y eliminar |
+| Entradas | Crear, listar, editar y eliminar |
+| Pagos | Crear, listar, editar y eliminar |
+| Usuarios | Crear, listar, editar y eliminar |
 
-Configura en el entorno del backend:
+Los CRUD están disponibles desde React y se comunican con los controladores REST de Spring Boot.
 
-- `JWT_SECRET`: clave aleatoria de al menos 32 bytes; la clave predeterminada es solo para desarrollo.
-- `COOKIE_SECURE=true` cuando se despliegue con HTTPS.
-- `FRONTEND_ORIGIN`: origen exacto del frontend publicado.
+## Arquitectura del proyecto
 
-## Pruebas
+```text
+CineNova-Fullstack-II/
+│
+├── backend/
+│   ├── src/main/java/
+│   │   └── cl/nexostore/api/
+│   │       ├── cine/
+│   │       ├── security/
+│   │       ├── auth/
+│   │       └── ...
+│   ├── src/main/resources/
+│   │   ├── application.properties
+│   │   └── store-seed.json
+│   └── pom.xml
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── context/
+│   ├── data/
+│   └── utils/
+│
+├── public/
+│   └── art/
+│
+├── tests/
+├── package.json
+├── vite.config.js
+└── README.md
+```
 
-- Frontend: `npm test` (requiere Chrome disponible para Karma).
-- Build: `npm run build`.
-- Smoke test de API: inicia Spring Boot y ejecuta `npm run test:backend`.
+El backend utiliza una arquitectura organizada en:
 
-El smoke test valida health, separación de catálogo público, protección del estado, cookie JWT, CRUD administrativo y validación del checkout en el backend.
+**Entidad → Repositorio → Servicio → Controlador REST**
+
+El frontend consume los endpoints de Spring Boot para consultar y modificar los datos.
+
+## Requisitos de ejecución
+
+- Java y JDK compatibles con el `pom.xml`.
+- Maven.
+- Node.js y npm.
+- Un navegador web moderno.
+
+## Cómo ejecutar CineNova
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/bri0111/CineNova-Fullstack-II.git
+cd CineNova-Fullstack-II
+```
+
+### 2. Ejecutar el backend
+
+Abrir la carpeta `backend` como proyecto Java/Spring Boot en un IDE compatible.
+
+Ejecutar la clase principal:
+
+`NexoStoreApplication.java`
+
+También puede iniciarse mediante Maven desde `backend`:
+
+```bash
+mvn spring-boot:run
+```
+
+El servidor utiliza el puerto `8080`.
+
+### 3. Ejecutar el frontend
+
+Desde la carpeta raíz del proyecto:
+
+```bash
+npm install
+npm run dev
+```
+
+Abrir:
+
+http://localhost:5173
+
+## Base de datos H2
+
+CineNova utiliza H2 con persistencia en archivos locales.
+
+Configuración del proyecto:
+
+```properties
+spring.datasource.url=jdbc:h2:file:./data/cinenova
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.hibernate.ddl-auto=update
+```
+
+La ubicación física de la base de datos depende del directorio desde el cual se ejecute Spring Boot.
+
+### Consola H2
+
+http://localhost:8080/h2-console
+
+Datos de conexión:
+
+```text
+Driver: org.h2.Driver
+JDBC URL: jdbc:h2:file:./data/cinenova
+Usuario: sa
+Contraseña: vacía
+```
+
+El proyecto dispone de datos iniciales de catálogo mediante `store-seed.json`.
+
+**Nota:** La base de datos utilizada durante el desarrollo no se incluye en GitHub. Los registros de funciones, salas, asientos, reservas y pagos creados durante las pruebas no se reproducen automáticamente a partir del catálogo inicial. Para evaluar el flujo completo desde una instalación nueva, es necesario registrar los datos relacionados.
+
+## API REST
+
+### Endpoints principales
+
+| Recurso | Endpoint |
+|---|---|
+| Películas | `/api/peliculas` |
+| Salas | `/api/salas` |
+| Funciones | `/api/funciones` |
+| Asientos | `/api/asientos` |
+| Reservas | `/api/reservas` |
+| Entradas | `/api/entradas` |
+| Pagos | `/api/pagos` |
+| Usuarios administrativos | `/api/admin/users` |
+| Catálogo público | `/api/catalog` |
+| Disponibilidad de butacas | `/api/disponibilidad/{funcionId}` |
+| Reserva de butacas | `/api/reservas-butacas` |
+| Pago simulado | `/api/pago-simulado` |
+
+### Documentación Swagger
+
+http://localhost:8080/swagger-ui/index.html
+
+## Autenticación y seguridad
+
+El sistema incorpora:
+
+- Inicio de sesión y registro de usuarios.
+- Roles Administrador y Cliente.
+- Autenticación mediante JWT.
+- Contraseñas protegidas mediante BCrypt.
+- Restricción de operaciones administrativas.
+- Validaciones de datos en el backend.
+- Autorización para reservar y pagar utilizando la cuenta autentic
