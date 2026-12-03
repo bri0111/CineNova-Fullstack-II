@@ -4,8 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class NexoStoreApplication {
+public class CineNovaApplication {
     public static void main(String[] args) {
-        SpringApplication.run(NexoStoreApplication.class, args);
+        SpringApplication.run(CineNovaApplication.class, args);
     }
 }
